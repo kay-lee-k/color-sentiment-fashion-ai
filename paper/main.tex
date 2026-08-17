@@ -1,0 +1,106 @@
+\documentclass[11pt]{article}
+
+% ---- General-purpose packages, not tied to any journal template yet ----
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{hyperref}
+\usepackage{natbib}
+\usepackage{authblk}
+\usepackage{setspace}
+\onehalfspacing
+
+\title{An Uncertainty-Aware Visual Decision Support System for Fashion Merchandising: \\
+Integrating Multi-Modal Embeddings with Explainable AI}
+
+\author[1]{Yun Kim}
+% \author[2]{Second Author} % add co-authors as needed
+\affil[1]{Affiliation, Institution}
+
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+% TODO: draft last, after Sections 3-8 are written. See paper_blueprint.md Section 8
+% (Contributions) for the core claims to compress into ~200-250 words:
+% (1) baseline color-only sentiment prediction is weak (r=0.13) and lacks uncertainty;
+% (2) multi-modal (color + Fashion-CLIP) representation substantially improves accuracy;
+% (3) a conformal-prediction uncertainty layer enables risk-based MD triage;
+% (4) grouped SHAP + counterfactual simulation close the loop as an interpretable DSS.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Fashion Merchandising, Multi-Modal Learning, Conformal Prediction, Explainable AI, Decision Support Systems
+
+\section{Introduction}
+% Write 8th (last). See paper_blueprint.md Section 1 for the problem statement,
+% framed around the baseline paper's own stated limitation.
+% Suggested flow: business problem (subjective color/sentiment decisions in
+% merchandising) -> technical gap (color-only, point-estimate prediction) ->
+% this paper's contributions (multi-modal + uncertainty + XAI) -> roadmap.
+
+\section{Related Work}
+% Write 7th. See paper_blueprint.md Section 10 for the four core references,
+% plus the two newly-found structural comparisons (Sajja et al. 2020,
+% Ghosh et al. 2023) which may also be worth citing directly if their
+% methods are discussed, not just used for layout inspiration.
+\subsection{Multi-Modal Vision-Language Representations}
+\subsection{Conformal Prediction for Decision Support}
+\subsection{Explainable AI in Retail and Fashion}
+
+\section{Data and Feature Extraction}
+% Write 1st. See paper_blueprint.md Sections 2-3.
+\subsection{Dataset}
+% 1,169 images, 11 categories, 11 bipolar sentiment scales -- see blueprint Sec 2.
+\subsection{Color Feature Extraction}
+% Segmentation pipeline iteration (raw pixels -> rembg -> segformer_b2_clothes),
+% 25-color palette, K-Means(k=5) -- see blueprint Sec 3.1.
+\subsection{Fashion-CLIP Embeddings}
+% Extraction + the two validation checks (category clustering, similarity
+% correlation r=0.28) -- see blueprint Sec 3.2.
+
+\section{Methodology}
+% Write 2nd. See paper_blueprint.md Section 4-7.
+\subsection{Sentiment Prediction Models}
+% Target/split design, LightGBM vs TabPFN rationale, regularization --
+% blueprint Sec 4.
+\subsection{Uncertainty Quantification via Conformal Prediction}
+% CQR failure -> normalized conformal prediction pivot -- blueprint Sec 5.1.
+% This methodological story (why CQR broke on ceiling-heavy labels) is worth
+% including in full, not just the final method.
+\subsection{Explainability via Grouped SHAP}
+% 6-group aggregation rationale, TreeExplainer, additivity check -- blueprint Sec 6.
+\subsection{Counterfactual Simulation}
+% Precomputed color-swap grid -- blueprint Sec 7.
+
+\section{Results}
+% Write 3rd. See paper_blueprint.md Sections 4.3, 5.2-5.4, 6.2.
+\subsection{Ablation Study: Color-Only vs. Multi-Modal}
+% Table: color-only vs multi-modal, both backends, per-target + average.
+\subsection{Uncertainty Calibration and Risk-Coverage Trade-off}
+% Coverage validation table + risk-coverage curve (Fig: fig_risk_coverage.png).
+% Include the synergy finding (uncertainty only useful paired with a good model).
+\subsection{Feature Attribution Findings}
+% SHAP heatmap result: visual_style dominates 10/11 targets, color for `dark`.
+
+\section{Discussion}
+% Write 4th. See paper_blueprint.md Section 8 (Contributions) +
+% the hard-target-cluster diagnostic (Sec 5.4) -- frame as evidence for
+% Human-AI Complementarity, not a model weakness.
+
+\section{Limitations and Future Work}
+% Write 5th. See paper_blueprint.md Section 9 -- 8 items ready to adapt into prose.
+
+\section{Conclusion}
+% Write 6th. Short -- restate contributions, close the loop back to the
+% baseline paper's stated limitation from Section 1.
+
+\bibliographystyle{apalike}
+\bibliography{references}
+
+\end{document}

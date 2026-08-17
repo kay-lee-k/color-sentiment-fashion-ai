@@ -1,0 +1,75 @@
+\section{Data and Feature Extraction}
+% Write 1st. See paper_blueprint.md Sections 2-3.
+\subsection{Dataset}
+% 1,169 images, 11 categories, 11 bipolar sentiment scales -- see blueprint Sec 2.
+% 데이터 출처, 구성, 이미지 데이터는 어떻게 되어 있는지, 키워드 데이터는 어떻게 되어 있는지, 데이터셋 파일 형식은 무엇인지.
+The datasets used in this study was provided through a national research project on constructing AI-based fashion recommending platform led by the Ministry of Small and Medium Enterprises and Startups.
+The datasets are comprised of the keyword dataset and the image dataset.
+The keyword dataset includes 11 bipolar pairs, in other words, 22 keywords. The rating scale is 0 to 10 per keyword--total rating should be 10 of the pair; rated by merchandising directors (MDs) of each fashion brands. Each pair consist of two contrasting sentimental descriptors as presented in Table 3.1-1. MDs conducted image‑level sentiment assessments to evaluate the evoked emotional responses. The results are stored in a CSV file containing each image's file name and its sentiment ratings across the 11 pairs.
+
+\begin{table}[h]
+\centering
+\caption{11 Bipolar Pairs of Sentiment Keyword}
+    \begin{tabular}{ccccc}
+        \toprule
+        \# & Low-end Keyword & High-end Keyword (Target) & Mean & SD \\
+        \midrule
+        1  & Well-decorated (Ornate)    & Classic       & 6.13 & 2.89 \\
+        2  & Fancy                      & Simple        & 7.51 & 2.51 \\
+        3  & Sexy                       & Elegant       & 8.53 & 1.65 \\
+        4  & Lively                     & Demure        & 6.87 & 2.76 \\
+        5  & Energetic                  & Calm          & 6.80 & 2.74 \\
+        6  & Light                      & Dark          & 4.58 & 4.39 \\
+        7  & Soft                       & Hard          & 1.38 & 1.41 \\
+        8  & Practical                  & Premium       & 1.18 & 1.37 \\
+        9  & Party (Festive)            & Life(-style)  & 6.87 & 2.10 \\
+        10 & Standout                   & Normal        & 7.00 & 2.39 \\
+        11 & Feminine                   & Mannish       & 0.86 & 1.26 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The image dataset is composed with 1,169 images of 11 garment categories (see table 3.1-2). The resolution and format of image are the same among the whole dataset of 750 \(\times\) 1,000 px and .jpg format.
+Images are on-model lifestyle photographs, a person in a styled scene -- sometimes with furniture, props, coordinated outfits, not flat/isolated product shots.
+
+\begin{table}[h]
+    \centering
+    \caption{Image Dataset by Category}
+    \begin{tabular}{c c c}
+        \toprule
+        Category            & Count & Proportion (\%) \\
+        \midrule
+        Bottom -- Skirt     & 134   & 11.5 \\
+        Outer -- Cardigan   & 120   & 10.3 \\
+        Outer -- Coat       & 120   & 10.3 \\
+        Outer -- Jacket     & 120   & 10.3 \\
+        Top -- Knit         & 118   & 10.1 \\
+        Top -- Blouse       & 112   & 9.6 \\
+        Top -- Shirt        & 109   & 9.3 \\
+        Top -- T-shirt      & 104   & 8.9 \\
+        Bottom -- Pants     & 94    & 8.0 \\
+        Dress               & 80    & 6.8 \\
+        Top -- Vest         & 58    & 5.0 \\ \hline
+        Total               & 1,169 & 100 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Since there are various features affect the sentiment of fashion items [REFERENCE], we decided to build a two-track decision supporting model -- (1) Color feature only model and (2) Visual feature model. To train color feature model, the backgrounds needed to be removed to correctly capture color features. Besides, visual feature model is built upon Fashion-CLIP, trained with on-model photographs, so there was no need to go through a background removal process. By the difference of training process between two models, different image datasets needed to constructed.
+
+
+\subsection{Color Feature Extraction}
+% Segmentation pipeline iteration (raw pixels -> rembg -> segformer_b2_clothes),
+% 25-color palette, K-Means(k=5) -- see blueprint Sec 3.1.
+For the color feature model, before dive in to background removal process sorting out targeting colors needs to be preceded. We assumed considering top 5 frequently appeared colors would be efficient. 
+To construct color palette tailored to fashion, we sorted out 25 colors by referencing global fashion retailer. The color names and corresponding RGB values were standardized using HTML color references for consistency and compatibility. Defining this palette prior to clustering ensured that extracted colors could be categorized into human‑perceivable color groups rather than arbitrarily defined by algorithms, thereby enhancing the interpretability of clustering results and aligning them with domain‑specific visual cues.
+
+% K-Means 수식 작성할 수 있으면 작성하기.
+
+
+\subsection{Fashion-CLIP Embeddings}
+% Extraction + the two validation checks (category clustering, similarity
+% correlation r=0.28) -- see blueprint Sec 3.2.
+To properly match the "size" of image embeddings and text embeddings, the number of dimension is set to 512. After background extraction, two-step validation is conducted to ensure the proper removal outcomes. Both validations are performed for full dataset, resulting 682,696 pairs. For the first validation, the category structure is checked. The cosine similarity among same category is 0.6975, while the cosine similarity cross category is 0.6239. This ensures [what]. To solidify the background extractions process, sentiment relevance validation is secondly conducted. This correlated embedding-space similarity against sentiment-label similarity across all 682,696 test pairs (Pearson r=0.28, p \(\approx\) 0). Category clustering alone only proves embeddings have some structure; this proves that structure relates to sentiment specifically.
+
+% 표 만들 수 있을까?

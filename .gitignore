@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+venv/
+
+# Large raw/intermediate image data — not committed, kept locally.
+# Re-generate mask_previews/ via extract_color_features.py; images/ is the source dataset.
+images/
+mask_previews/
