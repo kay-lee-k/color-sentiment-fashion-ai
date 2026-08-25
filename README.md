@@ -2,7 +2,7 @@
 
 An interpretable AI framework that predicts how a fashion product's *visual sentiment* (e.g. "elegant," "classic," "premium," "mannish") relates to its color and overall visual style — with calibrated uncertainty estimates and explainability built in, aimed at supporting data-driven merchandising decisions.
 
-This is an active research project by Yun Kim, extending an earlier written report (`Color-Sentiment Alignment for Data-Driven Product Decisions...pdf`) into a fuller paper (`paper/main.tex`, in progress).
+This is an active research project by Yun Kim, extending an earlier written report (`Color-Sentiment Alignment for Data-Driven Product Decisions...pdf`) into a fuller manuscript in preparation, *"An Uncertainty-Aware Visual Decision Support System for Fashion Merchandising: Integrating Multi-Modal Embeddings with Explainable AI"* (`paper/main.tex`, in progress).
 
 ## Pipeline
 
